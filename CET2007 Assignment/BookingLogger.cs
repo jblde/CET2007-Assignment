@@ -14,7 +14,7 @@ namespace CET2007_Assignment
 
         public static BookingLogger GetInstance()
         {
-            if (instance = null)
+            if (instance == null)
                 instance = new BookingLogger();
             return instance;
         }
