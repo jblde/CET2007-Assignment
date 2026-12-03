@@ -12,5 +12,17 @@ namespace CET2007_Assignment
         private static string logFile = "logs.txt";
         public BookingLogger() { }
 
+        public static BookingLogger GetInstance()
+        {
+            if (instance = null)
+                instance = new BookingLogger();
+            return instance;
+        }
+        public void Log(string message)
+        {
+            string entry = "[LOG - " + DateTime.Now.ToString("hh:mm:ss") + "] " + message;
+            Console.WriteLine(entry);
+            File.WriteAllText(logFile, entry + "\n");
+        }
     }
 }
