@@ -10,7 +10,7 @@ namespace CET2007_Assignment
     {
         private static BookingLogger instance;
         private static string logFile = "logs.txt";
-        public BookingLogger() { }
+        private BookingLogger() { }
 
         public static BookingLogger GetInstance()
         {
