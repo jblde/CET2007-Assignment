@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.IO;
 using System.Text.Json;
+using Microsoft.SqlServer.Server;
 
 namespace CET2007_Assignment
 {
@@ -110,6 +111,107 @@ namespace CET2007_Assignment
             
             BookingLogger.GetInstance().Log($"Booking created: {bookingId} for room '{roomId}' ({teaching.ModuleName})");
             return true;
+        }
+        public void SaveToJson(string filepath)
+        {
+            try
+            {
+                UniversityBookingData data = new UniversityBookingData();
+                foreach (Room room in this.rooms)
+                {
+                    RoomRecord rd = new RoomRecord();
+                    rd.RoomId = room.RoomId;
+                    rd.Name = room.Name;
+                    rd.Capacity = room.Capacity;
+                    rd.Equipment = room.Equipment;
+
+                    if (room is ComputerLab)
+                    {
+                        ComputerLab lab = (ComputerLab)room;
+                        rd.RoomType = "Lab";
+                        rd.Workstations = lab.Workstations;
+                    }
+                    else if (room is LectureTheatre)
+                    {
+                        LectureTheatre theatre = (LectureTheatre)room;
+                        rd.RoomType = "Lecture";
+                        rd.HasMicrophone = theatre.HasMicrophoneSystem;
+                    }
+                    else
+                    {
+                        rd.RoomType = "Standard";
+                    }
+                    data.Rooms.Add(rd);
+
+                }
+                foreach (Booking booking in this.bookings)
+                {
+                    BookingRecord br = new BookingRecord();
+                    br.BookingId = booking.BookingId;
+                    br.RoomId = booking.Room.RoomId;
+                    br.ModuleName = booking.Teaching.ModuleName;
+                    br.NumberOfStudents = booking.Teaching.NumberOfStudents;
+                    br.RequiredEquipment = booking.Teaching.RequiredEquipment;
+                    br.Date = booking.Teaching.Date;
+                    br.StartTime = booking.Teaching.StartTime;
+                    br.EndTime = booking.Teaching.EndTime;
+                    data.Bookings.Add(br);
+                }
+                JsonSerializerOptions options = new JsonSerializerOptions { WriteIndented = true };
+                string json = JsonSerializer.Serialize(data, options);
+                File.WriteAllText(filepath, json);
+                BookingLogger.GetInstance().Log($"Room and booking info saved successfully.");
+            }
+            catch (IOException ex)
+            {
+                BookingLogger.GetInstance().Log(" File I/O Error while saving JSON data: " + ex.Message);
+            }
+            catch (Exception ex)
+            {
+                BookingLogger.GetInstance().Log("Unexpected error while saving JSON data: " + ex.Message);
+            }
+        }
+        public void LoadFromJson(string filepath)
+        {
+            try
+            {
+                string jsonData = File.ReadAllText(filepath);
+                UniversityBookingData data = JsonSerializer.Deserialize<UniversityBookingData>(jsonData);
+                this.rooms.Clear();
+                this.bookings.Clear();
+                if (data != null)
+                {
+                    foreach (RoomRecord room in data.Rooms)
+                    {
+                       Room room = RoomFactory.CreateRoom(rd.Roomtype, rd.RoomId, rd.Name, rd.Capacity, rd.Equipment, rd.Workstations, rd.HasMicrophone);
+                        this.rooms.Add(room);
+                    }
+                    foreach (BookingRecord br in data.Bookings)
+                    {
+                        Room linkedRoom = SearchRoomById(br.RoomId);
+                        if (linkedRoom != null)
+                        {
+                            Teaching teaching = new Teaching(br.ModuleName, br.NumberOfStudents, br.RequiredEquipment, br.Date, br.StartTime, br.EndTime);
+                            this.bookings.Add (new Booking(br.BookingId, linkedRoom, teaching));
+                        }
+                    }
+                }
+                BookingLogger.GetInstance().Log($"Room and booking info loaded successfully.");
+            }
+            catch (FileNotFoundException)
+
+            {
+                File.WriteAllText(filepath, "{}");
+                BookingLogger.GetInstance().Log($"File not found - created a new JSON file:");
+            }
+            catch (JsonException ex)
+            {
+                BookingLogger.GetInstance().Log("Malformed JSON: " + ex.Message);
+            }
+            catch (Exception ex)
+            {
+                BookingLogger.GetInstance().Log("Unexpected error while loading JSON data: " + ex.Message);
+            }
         }
     }
 }
