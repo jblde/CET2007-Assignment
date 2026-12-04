@@ -22,7 +22,7 @@ namespace CET2007_Assignment
         {
             string entry = "[LOG - " + DateTime.Now.ToString("hh:mm:ss") + "] " + message;
             Console.WriteLine(entry);
-            File.WriteAllText(logFile, entry + "\n");
+            File.AppendAllText(logFile, entry + "\n");
         }
     }
 }
