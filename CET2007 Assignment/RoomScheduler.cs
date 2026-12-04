@@ -18,9 +18,14 @@ namespace CET2007_Assignment
         {
             get { return rooms; }
         }
+        public List<Booking> Bookings
+        {
+            get { return bookings; }
+        }
         public RoomScheduler()
         {
             this.rooms = new List<Room>();
+            this.bookings = new List<Booking>();
         }
         public void AddRoom(Room room)
         {
@@ -181,9 +186,9 @@ namespace CET2007_Assignment
                 this.bookings.Clear();
                 if (data != null)
                 {
-                    foreach (RoomRecord room in data.Rooms)
+                    foreach (RoomRecord rd in data.Rooms)
                     {
-                       Room room = RoomFactory.CreateRoom(rd.Roomtype, rd.RoomId, rd.Name, rd.Capacity, rd.Equipment, rd.Workstations, rd.HasMicrophone);
+                       Room room = RoomFactory.CreateRoom(rd.RoomType, rd.RoomId, rd.Name, rd.Capacity, rd.Equipment, rd.Workstations, rd.HasMicrophone);
                         this.rooms.Add(room);
                     }
                     foreach (BookingRecord br in data.Bookings)
