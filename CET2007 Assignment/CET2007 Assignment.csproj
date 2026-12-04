@@ -46,6 +46,7 @@
     <Compile Include="Booking.cs" />
     <Compile Include="BookingLogger.cs" />
     <Compile Include="ComputerLab.cs" />
+    <Compile Include="InvalidBookingException.cs" />
     <Compile Include="Isuitable.cs" />
     <Compile Include="LectureTheatre.cs" />
     <Compile Include="Program.cs" />
