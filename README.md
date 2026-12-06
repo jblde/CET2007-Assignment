@@ -1,5 +1,5 @@
 # CET2007 Assignment
-##University Room Booking System
+## University Room Booking System
 Console application built using c# for scenario 3
 ##Purpose of the application
 This application helps university staff to manage rooms and bookings. It supports three types of rooms which are standard room, lecture theatre and computerlab
@@ -7,7 +7,7 @@ The application can search for rooms by room Id or name. It can also sort rooms.
 All rooms and bookings are saved to bookings-data.Json
 All system activity and errors are written to a text log file
 
-##Design choices
+## Design choices
 I used the Factory Pattern by creating a RoomFactory class with a Create Room()method so that creating StandardRoom, ComputerLab, and LectureTheatre objects happens in one central place instead of inside Program.cs or LoadFromJson().
 I also used the Singleton Pattern for BookingLogger using a private constructor and a GetInstance() method. I did this to ensure the entire application uses a single logger instance when writing timestamped events to logs.txt.
 I created an interface called Isuitable which Room implements. This ensures every room supports checks for suitability consistently.
