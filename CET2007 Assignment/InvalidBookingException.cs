@@ -14,6 +14,7 @@ namespace CET2007_Assignment
             get { return roomId; }
         }
         public InvalidBookingException(string message)
+            : base(message)
         {
         }
 

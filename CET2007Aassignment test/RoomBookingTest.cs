@@ -68,9 +68,9 @@ namespace CET2007Aassignment_test
             RoomScheduler scheduler = new RoomScheduler();
             Teaching teaching = new Teaching("CET2007", 20, new List<string>(), new DateTime(2026, 12, 7), new TimeSpan(9, 0, 0), new TimeSpan(11, 0, 0));
             InvalidBookingException ex = Assert.ThrowsException<InvalidBookingException>(() =>
-                scheduler.CreateBooking("R999", teaching));
+                scheduler.CreateBooking("R866", teaching));
 
-            Assert.AreEqual("Room 'R999' not found.", ex.Message);
+            Assert.AreEqual("Room 'R866' not found.", ex.Message);
         }
     }
 }
